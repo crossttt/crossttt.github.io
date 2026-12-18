@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="CrossTTT: Cross-Embodiment Adaptation via Task-Agnostic Test-Time Training. Adapt a frozen robot policy using task-agnostic experience.">
+  <link rel="canonical" href="https://crossttt.github.io/">
+  <link rel="icon" href="assets/simate.svg" type="image/svg+xml">
+  <title>CrossTTT — Cross-Embodiment Adaptation via Task-Agnostic Test-Time Training</title>
+  <script>try{const t=localStorage.getItem('crossttt-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}</script>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar"><div class="shell topbar-inner">
+    <a class="wordmark" href="#top" aria-label="Simate Pre-Research — CrossTTT home"><img class="wordmark-logo" src="assets/simate-wordmark.png" width="3840" height="1152" alt="Simate"><span class="wordmark-divider" aria-hidden="true"></span><span class="wordmark-label">Pre-Research</span></a>
+    <div class="nav-right"><nav class="nav-links" aria-label="Main navigation"><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a></nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.7 13.1A9 9 0 0 1 10.9 3.3a9 9 0 1 0 9.8 9.8Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+    </div>
+  </div></header>
+  <main id="main">
+    <div class="shell">
+      <section class="hero" aria-labelledby="paper-title">
+        <h1 id="paper-title">CrossTTT</h1>
+        <p class="subtitle">Cross-Embodiment Adaptation via<br>Task-Agnostic Test-Time Training</p>
+        <div class="authors" role="group" aria-label="Authors">
+          <ul class="author-row"><li>Shengzhe Gan<sup>1,2<span title="Equal contribution" aria-label="Equal contribution">*</span></sup></li><li>Zijian Wu<sup>1,5<span title="Equal contribution" aria-label="Equal contribution">*</span></sup></li><li>Xinglei Yu<sup>1,4<span title="Equal contribution" aria-label="Equal contribution">*</span></sup></li><li>Mazeyu Ji<sup>1<span title="Equal contribution" aria-label="Equal contribution">*</span><span title="Project lead" aria-label="Project lead">‡</span></sup></li></ul>
+          <ul class="author-row"><li>Haowen Gong<sup>1,3</sup></li><li>Qiming Qiu<sup>1,4</sup></li><li>Kaiyan Xiao<sup>1,6</sup></li><li>Zhongyuan Bao<sup>4</sup></li><li>Fangneng Zhan<sup>7</sup></li></ul>
+        </div>
+        <p class="contribution-notes"><span><sup>*</sup>Equal contribution</span><span><sup>‡</sup>Project lead</span></p>
+        <ul class="affiliations" aria-label="Affiliations"><li><sup>1</sup>Simate</li><li><sup>2</sup>Southern University of Science and Technology</li><li><sup>3</sup>Shanghai Jiao Tong University</li><li><sup>4</sup>Fudan University</li><li><sup>5</sup>Nanjing University</li><li><sup>6</sup>Tongji University</li><li><sup>7</sup>The Hong Kong University of Science and Technology</li></ul>
+        <ul class="affiliation-logos" aria-label="Affiliation logos"><li><img src="assets/simate.svg" alt="Simate" title="Simate" class="company-logo" width="64" height="64"></li><li><img src="assets/sustech.png" alt="Southern University of Science and Technology" title="Southern University of Science and Technology" class="school-logo" width="64" height="64"></li><li><img src="assets/sjtu.png" alt="Shanghai Jiao Tong University" title="Shanghai Jiao Tong University" class="school-logo" width="64" height="64"></li><li><img src="assets/fudan.png" alt="Fudan University" title="Fudan University" class="school-logo" width="64" height="64"></li><li><img src="assets/nju.png" alt="Nanjing University" title="Nanjing University" class="school-logo" width="64" height="64"></li><li><img src="assets/tongji.png" alt="Tongji University" title="Tongji University" class="school-logo" width="64" height="64"></li><li><img src="assets/hkust.png" alt="The Hong Kong University of Science and Technology" title="The Hong Kong University of Science and Technology" class="school-logo" width="64" height="64"></li></ul>
+        <div class="resources">
+          <button class="pill unavailable" type="button" disabled aria-label="Paper coming soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8Z"/><path d="M14 3v5h5M8 12h8M8 16h6"/></svg>Paper<span class="resource-status" aria-hidden="true">Soon</span></button>
+          <button class="pill unavailable" type="button" disabled aria-label="Dataset coming soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Dataset<span class="resource-status" aria-hidden="true">Soon</span></button>
+          <button class="pill unavailable" type="button" disabled aria-label="Code coming soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Code<span class="resource-status" aria-hidden="true">Soon</span></button>
+        </div>
+      </section>
+      <section id="video" aria-label="CrossTTT overview video">
+        <div class="showreel">
+          <video id="overview-video" playsinline controls preload="none" poster="assets/overview.jpg" aria-label="CrossTTT overview, method, and qualitative demonstrations"></video>
+          <button type="button" class="play-cover" id="play-video" aria-label="Play CrossTTT overview video"><span class="play-glyph"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m6 3 15 9-15 9Z"/></svg></span></button>
+        </div>
+        <div class="video-bar"><span><span class="video-label">CrossTTT in motion</span> &nbsp; 1:48</span><nav class="chapters" aria-label="Video chapters"><button type="button" data-time="0" aria-current="true">Overview</button><button type="button" data-time="28" aria-current="false">Method</button><button type="button" data-time="67" aria-current="false">Before &amp; after</button></nav></div>
+      </section>
+      <figure id="teaser" class="figure-panel paper-teaser" aria-label="Paper teaser">
+        <button type="button" data-zoom="CrossTTT — Paper teaser" aria-label="Enlarge the paper teaser"><img src="assets/teaser.webp" width="2200" height="756" alt="CrossTTT paper teaser: task-agnostic play adapts an embodiment code for a frozen robot policy, evaluated on 60 arm–gripper combinations and 11 tasks across five environments." loading="lazy"></button><span class="zoom-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></span>
+      </figure>
+      <section class="intro" aria-label="Research overview">
+        <h2>Task-Agnostic Cross-Embodiment Adaptation</h2>
+        <p>CrossTTT adapts a pretrained robot policy using the robot’s own task-agnostic experience. <strong>Only a 256-dimensional embodiment code is updated.</strong> All network weights stay frozen, with no demonstrations of the target task.</p>
+      </section>
+    </div>
+    <section class="section" id="method" aria-labelledby="method-title"><div class="shell">
+      <div class="section-head"><h2 id="method-title">Method Overview</h2><div class="tablist" role="tablist" aria-label="Method figures"><button id="tab-framework" type="button" role="tab" aria-selected="true" aria-controls="panel-framework" data-panel="framework">Framework</button><button id="tab-modulation" type="button" role="tab" aria-selected="false" aria-controls="panel-modulation" tabindex="-1" data-panel="modulation">Modulation</button></div></div>
+      <div id="panel-framework" role="tabpanel" aria-labelledby="tab-framework" class="figure-panel"><button type="button" data-zoom="CrossTTT framework" aria-label="Enlarge the CrossTTT framework"><img src="assets/framework.webp" width="3200" height="1816" alt="CrossTTT framework showing offline representation learning and meta-learning on the left, and test-time adaptation, policy execution and closed-loop evaluation on the right." loading="lazy"></button><span class="zoom-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></span></div>
+      <div id="panel-modulation" role="tabpanel" aria-labelledby="tab-modulation" class="figure-panel" hidden><button type="button" data-zoom="Visual FiLM and Action AdaRMS" aria-label="Enlarge modulation architecture"><img class="modulation-image" src="assets/modulation.webp" width="2200" height="2298" alt="The embodiment code conditions Visual FiLM scale and shift, and Action AdaRMS normalization and residual gates." loading="lazy"></button><span class="zoom-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></span></div>
+      <div class="method-facts"><p><strong>Task-agnostic</strong>robot experience</p><p><strong>256 dimensions</strong>adapted code</p><p><strong>Frozen weights</strong>during deployment</p></div>
+    </div></section>
+    <section class="section benchmark" id="benchmark" aria-labelledby="benchmark-title"><div class="shell">
+      <h2 id="benchmark-title">CrossTTT-Bench</h2>
+      <dl class="bench-stats"><div><dt>10</dt><dd>Robot arms</dd></div><div><dt>6</dt><dd>Grippers</dd></div><div><dt>60</dt><dd>Embodiments</dd></div><div><dt>11</dt><dd>Manipulation tasks</dd></div></dl>
+      <figure class="figure-panel"><button type="button" data-zoom="CrossTTT-Bench" aria-label="Enlarge the benchmark figure"><img src="assets/benchmark.webp" width="2200" height="643" loading="lazy" alt="CrossTTT-Bench: 10 arms crossed with 6 grippers, training and held-out splits, and 11 simulated manipulation tasks."></button><span class="zoom-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></span></figure>
+      <div class="bench-meta"><span>26,400 trajectories across 5 environments</span><span>32 held-out embodiments</span></div>
+    </div></section>
+    <section class="section" id="results" aria-labelledby="results-title"><div class="shell">
+      <h2 id="results-title">Closed-Loop Evaluation</h2>
+      <p class="results-headline">Held-out task success improves from <strong>42.56% to 50.85%.</strong></p>
+      <div class="chart-legend" aria-label="Chart legend"><span><i class="swatch" aria-hidden="true"></i>Before adaptation · K = 0</span><span><i class="swatch after" aria-hidden="true"></i>CrossTTT · K = 4</span></div>
+      <div class="result-rows" aria-label="Closed-loop success rates. Each bar uses a zero to one hundred percent scale.">
+        <div class="result-row">
+      <h3>Unseen gripper<span>Seen arm</span></h3>
+      <div class="bar-pair">
+        <div class="bar-line"><div class="bar-track" aria-hidden="true"><div class="bar" style="--value:39.87%"></div></div><span class="value"><span class="sr-only">Before adaptation: </span>39.87%</span></div>
+        <div class="bar-line"><div class="bar-track" aria-hidden="true"><div class="bar after" style="--value:43.38%"></div></div><span class="value after"><span class="sr-only">CrossTTT: </span>43.38%</span></div>
+      </div></div>
+<div class="result-row">
+      <h3>Unseen arm<span>Seen gripper</span></h3>
+      <div class="bar-pair">
+        <div class="bar-line"><div class="bar-track" aria-hidden="true"><div class="bar" style="--value:47.73%"></div></div><span class="value"><span class="sr-only">Before adaptation: </span>47.73%</span></div>
+        <div class="bar-line"><div class="bar-track" aria-hidden="true"><div class="bar after" style="--value:62.12%"></div></div><span class="value after"><span class="sr-only">CrossTTT: </span>62.12%</span></div>
+      </div></div>
+<div class="result-row">
+      <h3>Unseen arm &amp; gripper</h3>
+      <div class="bar-pair">
+        <div class="bar-line"><div class="bar-track" aria-hidden="true"><div class="bar" style="--value:38.48%"></div></div><span class="value"><span class="sr-only">Before adaptation: </span>38.48%</span></div>
+        <div class="bar-line"><div class="bar-track" aria-hidden="true"><div class="bar after" style="--value:45.76%"></div></div><span class="value after"><span class="sr-only">CrossTTT: </span>45.76%</span></div>
+      </div></div>
+<div class="result-row total">
+      <h3>All held-out embodiments<span>32 combinations</span></h3>
+      <div class="bar-pair">
+        <div class="bar-line"><div class="bar-track" aria-hidden="true"><div class="bar" style="--value:42.56%"></div></div><span class="value"><span class="sr-only">Before adaptation: </span>42.56%</span></div>
+        <div class="bar-line"><div class="bar-track" aria-hidden="true"><div class="bar after" style="--value:50.85%"></div></div><span class="value after"><span class="sr-only">CrossTTT: </span>50.85%</span></div>
+      </div></div>
+      </div>
+      <details id="ablation" class="result-details" open>
+        <summary>Ablation Study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
+        <table class="ablation-table">
+          <caption class="sr-only">Closed-loop success on 32 held-out embodiments after four updates. Changes are in percentage points relative to the full model.</caption>
+          <thead>
+            <tr><th scope="col">Variant</th><th scope="col">Success</th><th scope="col">Change<span class="sr-only"> from the full model</span></th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Without Visual FiLM</th>
+              <td><div class="ablation-rate"><div class="bar-track" aria-hidden="true"><div class="bar" style="--value:46.79%"></div></div>46.79%</div></td>
+              <td>−4.06 pp</td>
+            </tr>
+            <tr>
+              <th scope="row">Without Action AdaRMS</th>
+              <td><div class="ablation-rate"><div class="bar-track" aria-hidden="true"><div class="bar" style="--value:40.37%"></div></div>40.37%</div></td>
+              <td>−10.48 pp</td>
+            </tr>
+            <tr>
+              <th scope="row">Without action-guided meta-learning</th>
+              <td><div class="ablation-rate"><div class="bar-track" aria-hidden="true"><div class="bar" style="--value:38.03%"></div></div>38.03%</div></td>
+              <td>−12.82 pp</td>
+            </tr>
+            <tr>
+              <th scope="row">CrossTTT (full model)</th>
+              <td><div class="ablation-rate"><div class="bar-track" aria-hidden="true"><div class="bar" style="--value:50.85%"></div></div>50.85%</div></td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="analysis-text">We compare success rates across 32 held-out embodiments after four code updates. Removing action-guided meta-learning leads to the largest drop (12.82 percentage points). In the Visual FiLM ablation, we disable FiLM only during policy execution.</p>
+      </details>
+      <details class="extra-figures result-details" open>
+        <summary>Analysis of Embodiment Codes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
+        <section class="analysis-group" id="loss-analysis" aria-labelledby="diagnostics-title">
+          <h3 id="diagnostics-title">Loss-Based Diagnostics</h3>
+          <div class="figure-grid">
+            <figure>
+              <div class="figure-panel">
+                <button type="button" data-zoom="Figure 5 · Code Substitution and Support Updates" aria-label="Enlarge Figure 5, code substitution and support updates">
+                  <img src="assets/diagnostics.webp" loading="lazy" width="2200" height="1050" alt="Relative action loss is 1.00 with the matched code, 2.53 with a zero code and 6.73 with mismatched codes. The query loss curve drops most at the first update.">
+                </button>
+              </div>
+              <figcaption><strong>Figure 5</strong> Query loss by code and update count</figcaption>
+            </figure>
+            <figure>
+              <div class="figure-panel">
+                <button type="button" data-zoom="Figure 6 · Adaptation in a Single Example" aria-label="Enlarge Figure 6, adaptation in a single example">
+                  <img src="assets/progress.webp" loading="lazy" width="2200" height="1050" alt="Query loss approaches the mean four-step loss of seven other samples from the same embodiment. The dashed line marks this reference and the shaded band its 95% bootstrap interval.">
+                </button>
+              </div>
+              <figcaption><strong>Figure 6</strong> Adaptation progress in one example</figcaption>
+            </figure>
+          </div>
+          <p class="analysis-text">The matched embodiment code yields the lowest action loss. Query loss falls by 27.61% after one update and 29.27% after four. In the example shown in Figure 6, the first update closes 85.85% of the gap to the reference loss.</p>
+        </section>
+        <section class="analysis-group" id="modulation-analysis" aria-labelledby="modulation-title">
+          <h3 id="modulation-title">Structure of the Learned Modulation</h3>
+          <div class="figure-grid">
+            <figure>
+              <div class="figure-panel">
+                <button type="button" data-zoom="Figure 7 · t-SNE of FiLM and AdaRMS Coefficients" aria-label="Enlarge Figure 7, t-SNE projections of modulation coefficients">
+                  <img src="assets/tsne.webp" loading="lazy" width="2200" height="1219" alt="Each point represents an arm–gripper pair. Colors and symbols identify the six grippers. The eight source combinations form a compact cluster in the AdaRMS projection.">
+                </button>
+              </div>
+              <figcaption><strong>Figure 7</strong> t-SNE of modulation coefficients</figcaption>
+            </figure>
+            <figure>
+              <div class="figure-panel">
+                <button type="button" data-zoom="Figure 8 · Cosine Similarity Across Embodiments" aria-label="Enlarge Figure 8, cosine similarity across embodiments">
+                  <img src="assets/similarity.webp" loading="lazy" width="2200" height="1087" alt="Two cosine similarity matrices group 60 embodiments by gripper. The stronger diagonal blocks in AdaRMS indicate greater similarity between arms with the same gripper.">
+                </button>
+              </div>
+              <figcaption><strong>Figure 8</strong> Cosine similarity across embodiments</figcaption>
+            </figure>
+          </div>
+          <p class="analysis-text">In the t-SNE projections, the 60 arm–gripper pairs cluster more clearly by gripper for action modulation (AdaRMS) than for visual modulation (FiLM). Across different arms with the same gripper, mean cosine similarity is 0.685 for AdaRMS and 0.080 for FiLM.</p>
+        </section>
+      </details>
+    </div></section>
+    <section class="citation" aria-labelledby="citation-title"><div class="shell"><div class="citation-head"><h2 id="citation-title">Citation</h2><button class="copy" type="button" id="copy-citation">Copy BibTeX</button></div>
+      <pre><code id="bibtex">@misc{gan2026crossttt,
+  title  = {CrossTTT: Cross-Embodiment Adaptation via
+            Task-Agnostic Test-Time Training},
+  author = {Shengzhe Gan and Zijian Wu and Xinglei Yu and Mazeyu Ji
+            and Haowen Gong and Qiming Qiu and Kaiyan Xiao
+            and Zhongyuan Bao and Fangneng Zhan},
+  year   = {2026}
+}</code></pre>
+    </div></section>
+  </main>
+  <footer class="shell footer"><a href="#top">CrossTTT</a><a href="#top">Back to top</a></footer>
+  <dialog id="figure-dialog" aria-labelledby="figure-dialog-title"><div class="dialog-bar"><span id="figure-dialog-title"></span><button class="close-dialog" type="button" aria-label="Close figure" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="dialog-image"><img id="enlarged-figure" alt=""></div></dialog>
+  <div class="notice" id="notice" role="status" hidden></div>
+  <script src="assets/site.js"></script>
+</body>
+</html>
